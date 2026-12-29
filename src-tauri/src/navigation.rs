@@ -13,7 +13,7 @@ pub fn soundcloud_page(url: &Url) -> bool {
 pub fn local_page(url: &Url) -> bool {
     secure_origin(url)
         && url.host_str() == Some("tauri.localhost")
-        && matches!(url.path(), "/" | "/index.html" | "/next.html")
+        && matches!(url.path(), "/" | "/index.html" | "/next.html" | "/legacy-index.html")
         && url.query().is_none()
 }
 

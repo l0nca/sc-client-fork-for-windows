@@ -1,0 +1,34 @@
+[
+  {
+    "section": "home",
+    "label": "Home"
+  },
+  {
+    "section": "feed",
+    "label": "Feed"
+  },
+  {
+    "section": "library",
+    "label": "Library"
+  },
+  {
+    "section": "search",
+    "label": "Search"
+  },
+  {
+    "section": "profile",
+    "label": "Profile"
+  },
+  {
+    "section": "messages",
+    "label": "Messages"
+  },
+  {
+    "section": "notifications",
+    "label": "Notifications"
+  },
+  {
+    "section": "settings",
+    "label": "Settings"
+  }
+]
