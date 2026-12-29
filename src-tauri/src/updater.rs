@@ -3,7 +3,7 @@ use std::{
     sync::atomic::{AtomicBool, Ordering},
     time::Duration,
 };
-use tauri::{Url, WebviewWindow};
+use tauri::{Url, Window};
 use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
 use tauri_plugin_updater::{Updater, UpdaterExt};
 
@@ -21,7 +21,7 @@ impl Drop for CheckGuard {
     }
 }
 
-pub fn check(window: WebviewWindow, manual: bool) {
+pub fn check(window: Window, manual: bool) {
     if BUSY.swap(true, Ordering::AcqRel) {
         return;
     }
@@ -32,7 +32,7 @@ pub fn check(window: WebviewWindow, manual: bool) {
     });
 }
 
-async fn run_check(window: WebviewWindow, manual: bool) {
+async fn run_check(window: Window, manual: bool) {
     let result = match updater(&window) {
         Ok(updater) => updater.check().await,
         Err(error) => Err(error),
@@ -96,7 +96,7 @@ async fn run_check(window: WebviewWindow, manual: bool) {
     }
 }
 
-fn updater(window: &WebviewWindow) -> tauri_plugin_updater::Result<Updater> {
+fn updater(window: &Window) -> tauri_plugin_updater::Result<Updater> {
     window
         .updater_builder()
         .no_proxy()
@@ -105,7 +105,7 @@ fn updater(window: &WebviewWindow) -> tauri_plugin_updater::Result<Updater> {
         .build()
 }
 
-fn notice(window: &WebviewWindow, message: &str, kind: MessageDialogKind) {
+fn notice(window: &Window, message: &str, kind: MessageDialogKind) {
     window
         .dialog()
         .message(message)
@@ -115,7 +115,7 @@ fn notice(window: &WebviewWindow, message: &str, kind: MessageDialogKind) {
         .show(|_| {});
 }
 
-async fn confirm(window: &WebviewWindow, message: String, accept: &str) -> bool {
+async fn confirm(window: &Window, message: String, accept: &str) -> bool {
     let (sender, receiver) = tokio::sync::oneshot::channel();
     window
         .dialog()
