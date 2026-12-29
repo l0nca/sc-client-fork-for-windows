@@ -1,4 +1,3 @@
-use crate::shortcuts::{self, Action};
 use tauri::{
     menu::{Menu, MenuEvent, MenuItem, Submenu},
     App, Manager, Window, Wry,
@@ -6,24 +5,13 @@ use tauri::{
 
 const BACK: &str = "webview-back";
 const FORWARD: &str = "webview-forward";
-const HOME: &str = "webview-home";
-const FEED: &str = "webview-feed";
-const LIBRARY: &str = "webview-library";
 const RELOAD: &str = "webview-reload";
 
 pub fn build(app: &App, updates_enabled: bool) -> tauri::Result<Menu<Wry>> {
     let back = MenuItem::with_id(app, BACK, "Назад", true, None::<&str>)?;
     let forward = MenuItem::with_id(app, FORWARD, "Вперёд", true, None::<&str>)?;
     let reload = MenuItem::with_id(app, RELOAD, "Обновить страницу", true, None::<&str>)?;
-    let home = MenuItem::with_id(app, HOME, "Главная", true, None::<&str>)?;
-    let feed = MenuItem::with_id(app, FEED, "Лента", true, None::<&str>)?;
-    let library = MenuItem::with_id(app, LIBRARY, "Библиотека", true, None::<&str>)?;
-    let navigation = Submenu::with_items(
-        app,
-        "&Навигация",
-        true,
-        &[&back, &forward, &reload, &home, &feed, &library],
-    )?;
+    let navigation = Submenu::with_items(app, "&Навигация", true, &[&back, &forward, &reload])?;
     if updates_enabled {
         let check = MenuItem::with_id(
             app,
@@ -40,20 +28,32 @@ pub fn build(app: &App, updates_enabled: bool) -> tauri::Result<Menu<Wry>> {
 }
 
 pub fn handle(window: &Window, event: MenuEvent) {
-    let Some(webview) = window.get_webview(window.label()) else {
+    let Some(webview) = window.get_webview_window(window.label()) else {
         return;
     };
-    let smoke = window.label() == "daily-smoke";
     match event.id().as_ref() {
         crate::updater::CHECK_MENU_ID if window.label() == "player" => {
-            crate::updater::check(window.clone(), true);
+            crate::updater::check(webview, true);
         }
-        RELOAD => shortcuts::perform(&webview, Action::Reload, smoke),
-        BACK => shortcuts::perform(&webview, Action::Back, smoke),
-        FORWARD => shortcuts::perform(&webview, Action::Forward, smoke),
-        HOME => shortcuts::perform(&webview, Action::Home, smoke),
-        FEED => shortcuts::perform(&webview, Action::Feed, smoke),
-        LIBRARY => shortcuts::perform(&webview, Action::Library, smoke),
+        RELOAD => {
+            let _ = webview.reload();
+        }
+        BACK | FORWARD => {
+            let go_back = event.id().as_ref() == BACK;
+            let _ = webview.with_webview(move |platform| {
+                // Tauri runs this closure on the WebView2 controller's owning UI thread.
+                // History traversal goes through the same navigation policy as site links.
+                unsafe {
+                    if let Ok(core) = platform.controller().CoreWebView2() {
+                        let _ = if go_back {
+                            core.GoBack()
+                        } else {
+                            core.GoForward()
+                        };
+                    }
+                }
+            });
+        }
         _ => {}
     }
 }

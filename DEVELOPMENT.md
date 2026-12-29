@@ -38,7 +38,7 @@ Use PowerShell 7 in an x64 MSVC developer session, with the checked Tauri CLI 2.
 4. Verify the candidate with Tauri's actual verifier:
 
    ```powershell
-   $target = 'src-tauri/target/v0.3.0-updater'
+   $target = 'src-tauri/target/v0.2.0-updater'
    cargo test --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc --target-dir $target --release --locked --offline
    $env:SC_UPDATE_TEST_DIR = (Resolve-Path (Join-Path $target 'release-assets')).Path
    cargo test --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc --target-dir $target --release --locked --offline -- --ignored
@@ -48,9 +48,3 @@ Use PowerShell 7 in an x64 MSVC developer session, with the checked Tauri CLI 2.
    The artifact test checks the real installer bytes, detects a modified installer and an invalid signature, and rejects a version that disagrees with the version signed into the package. Compare all three hashes in `SHA256SUMS.txt` before publishing.
 5. For the release maintainer, attach all four staged files to a draft GitHub release with tag `v<VERSION>`. Keep asset filenames as staged and publish the complete set together. The app expects `https://github.com/l0nca/sc-client-fork-for-windows/releases/latest/download/latest.json` and the tag-specific installer URL from that manifest. Offer the v0.2.0 installer manually to v0.1.0 users.
 6. Run an end-to-end upgrade from a previously installed updater-enabled version to the next published release on an isolated Windows test system. Check declining both prompts, completing the update, restart, and preservation of the WebView2 profile. The Tauri signature authenticates the updater package. Windows Authenticode signing is a separate release step, if a certificate is available.
-
-## Native sidebar
-
-The shell uses one Windows window, Win32 buttons and one child WebView2. It reserves a fixed 136 device-independent pixels and recalculates the content viewport with the window DPI and client dimensions. Tauri is pinned because its child-WebView API is feature-gated. If native controls cannot be created, the WebView fills the window and the existing menus remain available.
-
-The sidebar dispatches fixed official destinations, history and refresh only after explicit native confirmation. The dialog defaults to Cancel. The client leaves the page in place when the page URL changes before confirmation. It has no JavaScript, browser bridge or capabilities. The built-in `--smoke` pages exercise local routes. `--guest` uses the same separate InPrivate profile as before. Normal mode keeps the `player` user-data folder and normal WebView2 settings.
