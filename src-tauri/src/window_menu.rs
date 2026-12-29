@@ -7,12 +7,24 @@ const BACK: &str = "webview-back";
 const FORWARD: &str = "webview-forward";
 const RELOAD: &str = "webview-reload";
 
-pub fn build(app: &App) -> tauri::Result<Menu<Wry>> {
+pub fn build(app: &App, updates_enabled: bool) -> tauri::Result<Menu<Wry>> {
     let back = MenuItem::with_id(app, BACK, "Назад", true, None::<&str>)?;
     let forward = MenuItem::with_id(app, FORWARD, "Вперёд", true, None::<&str>)?;
     let reload = MenuItem::with_id(app, RELOAD, "Обновить страницу", true, None::<&str>)?;
     let navigation = Submenu::with_items(app, "&Навигация", true, &[&back, &forward, &reload])?;
-    Menu::with_items(app, &[&navigation])
+    if updates_enabled {
+        let check = MenuItem::with_id(
+            app,
+            crate::updater::CHECK_MENU_ID,
+            "Проверить обновления…",
+            true,
+            None::<&str>,
+        )?;
+        let updates = Submenu::with_items(app, "&Обновления", true, &[&check])?;
+        Menu::with_items(app, &[&navigation, &updates])
+    } else {
+        Menu::with_items(app, &[&navigation])
+    }
 }
 
 pub fn handle(window: &Window, event: MenuEvent) {
@@ -20,6 +32,9 @@ pub fn handle(window: &Window, event: MenuEvent) {
         return;
     };
     match event.id().as_ref() {
+        crate::updater::CHECK_MENU_ID if window.label() == "player" => {
+            crate::updater::check(webview, true);
+        }
         RELOAD => {
             let _ = webview.reload();
         }

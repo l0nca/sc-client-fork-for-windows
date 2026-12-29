@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod navigation;
+mod updater;
 mod window_menu;
 
 use navigation::{local_page, soundcloud_page, SOUND_CLOUD_HOME};
@@ -19,6 +20,8 @@ fn main() -> tauri::Result<()> {
 
     tauri::Builder::default()
         .invoke_system("")
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(move |app| {
             let (label, title, ready_title, url) = if smoke {
                 (
@@ -37,9 +40,10 @@ fn main() -> tauri::Result<()> {
             };
 
             let ready = Once::new();
-            WebviewWindowBuilder::new(app, label, url)
+            let updates_enabled = !smoke && !guest;
+            let window = WebviewWindowBuilder::new(app, label, url)
                 .title(title)
-                .menu(window_menu::build(app)?)
+                .menu(window_menu::build(app, updates_enabled)?)
                 .on_menu_event(window_menu::handle)
                 .incognito(guest)
                 .inner_size(1060.0, 720.0)
@@ -89,6 +93,9 @@ fn main() -> tauri::Result<()> {
                     }
                 })
                 .build()?;
+            if updates_enabled {
+                updater::check(window, false);
+            }
             Ok(())
         })
         .run(tauri::generate_context!())
