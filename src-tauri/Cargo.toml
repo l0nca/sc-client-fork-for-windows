@@ -1,6 +1,6 @@
 [package]
 name = "sc-client-fork"
-version = "0.2.0"
+version = "0.3.1"
 description = "Private Windows compatibility prototype for the official SoundCloud site"
 edition = "2021"
 publish = false

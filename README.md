@@ -14,7 +14,7 @@ Requires Windows 10/11 x64 and a working internet connection. No separate browse
 
 ## Updates
 
-Version 0.1.0 requires a one-time manual upgrade using the v0.2.0 installer. Starting with v0.2.0, the client checks the official GitHub release feed in the background. To check on demand, choose **Обновления → Проверить обновления…**. The client asks before downloading and again before installation and restart. Choosing **Позже** leaves playback running.
+Version 0.1.0 requires a one-time manual upgrade using the latest installer. Starting with v0.2.0, the client checks the official GitHub release feed in the background. To check on demand, choose **Обновления → Проверить обновления…**. The client asks before downloading and again before installation and restart. Choosing **Позже** leaves playback running.
 
 ## Features
 
@@ -26,3 +26,5 @@ Version 0.1.0 requires a one-time manual upgrade using the v0.2.0 installer. Sta
 This is an independent project, not affiliated with SoundCloud. Existing subscription and playback restrictions apply.
 
 [Developer documentation](DEVELOPMENT.md)
+
+Version 0.3.1 restores the clean single-window interface without duplicate sidebar navigation or confirmation dialogs. Signed in-app updates remain available.
