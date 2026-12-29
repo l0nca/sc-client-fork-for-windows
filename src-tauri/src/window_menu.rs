@@ -1,0 +1,44 @@
+use tauri::{
+    menu::{Menu, MenuEvent, MenuItem, Submenu},
+    App, Manager, Window, Wry,
+};
+
+const BACK: &str = "webview-back";
+const FORWARD: &str = "webview-forward";
+const RELOAD: &str = "webview-reload";
+
+pub fn build(app: &App) -> tauri::Result<Menu<Wry>> {
+    let back = MenuItem::with_id(app, BACK, "Назад", true, None::<&str>)?;
+    let forward = MenuItem::with_id(app, FORWARD, "Вперёд", true, None::<&str>)?;
+    let reload = MenuItem::with_id(app, RELOAD, "Обновить страницу", true, None::<&str>)?;
+    let navigation = Submenu::with_items(app, "&Навигация", true, &[&back, &forward, &reload])?;
+    Menu::with_items(app, &[&navigation])
+}
+
+pub fn handle(window: &Window, event: MenuEvent) {
+    let Some(webview) = window.get_webview_window(window.label()) else {
+        return;
+    };
+    match event.id().as_ref() {
+        RELOAD => {
+            let _ = webview.reload();
+        }
+        BACK | FORWARD => {
+            let go_back = event.id().as_ref() == BACK;
+            let _ = webview.with_webview(move |platform| {
+                // Tauri runs this closure on the WebView2 controller's owning UI thread.
+                // History traversal goes through the same navigation policy as site links.
+                unsafe {
+                    if let Ok(core) = platform.controller().CoreWebView2() {
+                        let _ = if go_back {
+                            core.GoBack()
+                        } else {
+                            core.GoForward()
+                        };
+                    }
+                }
+            });
+        }
+        _ => {}
+    }
+}

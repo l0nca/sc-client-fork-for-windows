@@ -1,0 +1,95 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod navigation;
+mod window_menu;
+
+use navigation::{local_page, soundcloud_page, SOUND_CLOUD_HOME};
+use std::sync::Once;
+use tauri::{
+    webview::{NewWindowResponse, PermissionKind, PermissionResponse, WebviewWindowBuilder},
+    Manager, WebviewUrl,
+};
+
+fn main() -> tauri::Result<()> {
+    let mut args = std::env::args();
+    let _ = args.next();
+    let arg = args.next();
+    let smoke = arg.as_deref() == Some("--smoke");
+    let guest = arg.as_deref() == Some("--guest");
+
+    tauri::Builder::default()
+        .invoke_system("")
+        .setup(move |app| {
+            let (label, title, ready_title, url) = if smoke {
+                (
+                    "daily-smoke",
+                    "sc client fork for windows | Starting WebView2",
+                    "sc client fork for windows | Local WebView2 ready",
+                    WebviewUrl::App("index.html".into()),
+                )
+            } else {
+                (
+                    if guest { "daily-guest" } else { "player" },
+                    "sc client fork for windows",
+                    "SoundCloud | sc client fork for windows",
+                    WebviewUrl::External(SOUND_CLOUD_HOME.parse()?),
+                )
+            };
+
+            let ready = Once::new();
+            WebviewWindowBuilder::new(app, label, url)
+                .title(title)
+                .menu(window_menu::build(app)?)
+                .on_menu_event(window_menu::handle)
+                .incognito(guest)
+                .inner_size(1060.0, 720.0)
+                .prevent_overflow()
+                .use_https_scheme(true)
+                .data_directory(app.path().app_local_data_dir()?.join(label))
+                // Wry's default arguments disable SmartScreen and relax autoplay.
+                // Keep the installed WebView2 runtime's ordinary defaults.
+                .additional_browser_args("")
+                .devtools(false)
+                .on_navigation(move |url| {
+                    if smoke {
+                        local_page(url)
+                    } else {
+                        soundcloud_page(url)
+                    }
+                })
+                .on_new_window(|_, _| NewWindowResponse::Deny)
+                .on_download(|_, _| false)
+                .on_permission_request(|_, kind| match kind {
+                    PermissionKind::Camera
+                    | PermissionKind::Microphone
+                    | PermissionKind::Geolocation
+                    | PermissionKind::Notifications
+                    | PermissionKind::ClipboardRead
+                    | PermissionKind::FileSystemAccess
+                    | PermissionKind::DisplayCapture
+                    | PermissionKind::AutomaticDownloads
+                    | PermissionKind::Sensors
+                    | PermissionKind::Midi => PermissionResponse::Deny,
+                    _ => PermissionResponse::Default,
+                })
+                .on_document_title_changed(move |window, title| {
+                    let expected_title = if smoke {
+                        title == "Локальная проверка WebView2"
+                    } else {
+                        title.contains("SoundCloud")
+                    };
+                    if smoke && title == "Вторая локальная страница" {
+                        let _ = window.set_title("sc client fork for windows | Next local page");
+                    } else if smoke && expected_title {
+                        let _ = window.set_title(ready_title);
+                    } else if expected_title {
+                        ready.call_once(|| {
+                            let _ = window.set_title(ready_title);
+                        });
+                    }
+                })
+                .build()?;
+            Ok(())
+        })
+        .run(tauri::generate_context!())
+}

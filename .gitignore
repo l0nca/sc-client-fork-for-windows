@@ -1,0 +1,15 @@
+/src-tauri/target/
+/src-tauri/gen/
+
+/PROJECT_BRIEF.md
+/README.local.md
+/TEST_REPORT.md
+*.log
+.env
+.env.*
+*.exe
+*.pfx
+*.pem
+*.key
+/user-data/
+/profile/
