@@ -1,0 +1,18 @@
+{
+  "identifier": "offline-preview",
+  "description": "Offline catalog, synthetic transport, explicit test sound and layout preferences.",
+  "webviews": [
+    "player",
+    "daily-smoke",
+    "daily-guest"
+  ],
+  "local": true,
+  "permissions": [
+    "allow-preview-catalog",
+    "allow-preview-transport",
+    "allow-preview-test-sound",
+    "allow-preview-preferences",
+    "allow-preview-source",
+    "allow-open-official-site"
+  ]
+}

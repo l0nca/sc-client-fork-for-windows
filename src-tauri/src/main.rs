@@ -1,8 +1,19 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod auth;
+mod cache_check;
 mod navigation;
+mod official_site;
+mod prefs;
+mod preview;
+mod sources;
 mod updater;
 mod window_menu;
+
+use official_site::open_official_site;
+use prefs::preview_preferences;
+use preview::{preview_catalog, preview_test_sound, preview_transport};
+use sources::{preview_source, renew_token, token_help};
 
 use navigation::{local_page, soundcloud_page, SOUND_CLOUD_HOME};
 use std::sync::Once;
@@ -98,5 +109,15 @@ fn main() -> tauri::Result<()> {
             }
             Ok(())
         })
+        .invoke_handler(tauri::generate_handler![
+            preview_catalog,
+            preview_transport,
+            preview_test_sound,
+            preview_preferences,
+            preview_source,
+            renew_token,
+            token_help,
+            open_official_site
+        ])
         .run(tauri::generate_context!())
 }

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-preview-catalog"
+description = "Enables the preview_catalog command without any pre-configured scope."
+commands.allow = ["preview_catalog"]
+
+[[permission]]
+identifier = "deny-preview-catalog"
+description = "Denies the preview_catalog command without any pre-configured scope."
+commands.deny = ["preview_catalog"]

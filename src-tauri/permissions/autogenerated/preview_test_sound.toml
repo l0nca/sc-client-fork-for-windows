@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-preview-test-sound"
+description = "Enables the preview_test_sound command without any pre-configured scope."
+commands.allow = ["preview_test_sound"]
+
+[[permission]]
+identifier = "deny-preview-test-sound"
+description = "Denies the preview_test_sound command without any pre-configured scope."
+commands.deny = ["preview_test_sound"]

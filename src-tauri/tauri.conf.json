@@ -4,17 +4,19 @@
   "version": "0.3.1",
   "identifier": "local.victor.sc-client-fork",
   "build": {
-    "frontendDist": "../ui"
+    "frontendDist": "../ui/dist"
   },
   "app": {
     "withGlobalTauri": false,
     "windows": [],
     "security": {
-      "capabilities": [],
+      "capabilities": [
+        "offline-preview"
+      ],
       "assetProtocol": {
         "enable": false
       },
-      "csp": "default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src ipc: http://ipc.localhost; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     }
   },
   "bundle": {
