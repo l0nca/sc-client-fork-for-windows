@@ -10,7 +10,7 @@ A lightweight, unofficial desktop client for SoundCloud on Windows. Listen to mu
 2. Open **sc client fork for windows** from the Start menu or desktop shortcut.
 3. Sign in to your SoundCloud account and start listening.
 
-Requires Windows 10/11 x64, an internet connection and Microsoft Edge WebView2 Runtime (installed by setup if needed). The installer is not digitally signed; Windows may display a warning.
+Requires Windows 10/11 x64 and a working internet connection. No separate browser is required: setup installs Microsoft Edge WebView2 Runtime if needed. The client uses your existing Windows network connection, including a system VPN if enabled. The installer is not digitally signed; Windows may display a warning.
 
 ## Features
 
@@ -19,6 +19,6 @@ Requires Windows 10/11 x64, an internet connection and Microsoft Edge WebView2 R
 - Native Back, Forward and Refresh commands.
 - Lightweight Rust/Tauri client using the system WebView2 runtime.
 
-This is an independent project, not affiliated with SoundCloud. Existing subscription and playback restrictions apply. If playback is incompatible with WebView2, use the [official SoundCloud Desktop Player](https://help.soundcloud.com/hc/en-us/articles/1260803560930-Desktop-Player).
+This is an independent project, not affiliated with SoundCloud. Existing subscription and playback restrictions apply.
 
 [Developer documentation](DEVELOPMENT.md)
