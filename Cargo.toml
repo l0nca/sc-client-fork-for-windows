@@ -1,0 +1,15 @@
+[workspace]
+members = ["crates/sc-core", "crates/sc-player", "crates/sc-api-stub"]
+resolver = "2"
+exclude = ["src-tauri"]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+sc-core = { path = "crates/sc-core" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"

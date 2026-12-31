@@ -1,0 +1,25 @@
+{
+  "name": "sc-client-offline-ui",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "dev": "vite --host 127.0.0.1",
+    "test": "node --test test/session.mjs test/preview.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.10.1",
+    "hls.js": "1.7.5",
+    "svelte": "5.55.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "5.1.1",
+    "@types/node": "20.19.25",
+    "playwright-core": "1.58.2",
+    "svelte-check": "4.3.4",
+    "typescript": "5.9.3",
+    "vite": "6.4.1"
+  }
+}

@@ -1,30 +1,19 @@
 # SC Client for Windows
 
-A lightweight, unofficial desktop client for SoundCloud on Windows. Listen to music, browse your feed, library and playlists, visit profiles, and access messages and notifications using the official SoundCloud website.
+SC Client показывает лайки, ленту, плейлисты и результаты поиска SoundCloud в главном окне. Трек можно запустить из списка и управлять звуком, очередью и перемоткой в нижней панели.
 
-## Download and install
+## Версия 0.4.0
 
-[Download the Windows x64 installer](https://github.com/l0nca/sc-client-fork-for-windows/releases/latest)
+Скачайте `SC-Client-0.4.0.exe` из Assets и запустите файл на Windows 10 или 11 x64 с Microsoft Edge WebView2 Runtime. Это предварительная переносимая сборка для ручного запуска. [Выпуск 0.4.0](https://github.com/l0nca/sc-client-fork-for-windows/releases/tag/v0.4.0)
 
-1. Download the `-setup.exe` from Assets and run it.
-2. Open **sc client fork for windows** from the Start menu or desktop shortcut.
-3. Sign in to your SoundCloud account and start listening.
+## Вход в SoundCloud
 
-Requires Windows 10/11 x64 and a working internet connection. No separate browser is required: setup installs Microsoft Edge WebView2 Runtime if needed. The client uses your existing Windows network connection, including a system VPN if enabled. Windows may display an Authenticode warning for the installer. Starting with v0.2.0, in-app updates have a separate Tauri signature.
+- В **Настройках** вставьте действующий OAuth-токен своего аккаунта или выберите **Импортировать oauth.env**. Файл может содержать `oauth_token` или `access_token`. При истечении сеанса импортируйте обновлённый файл.
+- Для входа через браузер укажите Client ID и Client Secret из карточки зарегистрированного приложения SoundCloud. Добавьте в регистрацию адрес возврата `http://127.0.0.1:53749/callback`. Нажмите **Войти в SoundCloud** и подтвердите доступ в системном браузере. [Регистрация приложения SoundCloud](https://developers.soundcloud.com/docs/api/register-app)
+- Если страница SoundCloud показывает ошибку, нажмите **Отменить вход** в SC Client и **Проверить вход на сайте**. Повторите подключение в SC Client после успешного входа на сайте. [Справка SoundCloud](https://help.soundcloud.com/hc/en-us/articles/115003566528-Unable-to-Sign-In-to-Your-Account)
 
-## Updates
+## Звук
 
-Version 0.1.0 requires a one-time manual upgrade using the latest installer. Starting with v0.2.0, the client checks the official GitHub release feed in the background. To check on demand, choose **Обновления → Проверить обновления…**. The client asks before downloading and again before installation and restart. Choosing **Позже** leaves playback running.
+В **Настройках → Звук** выберите стандартное или высокое качество. Настройка применяется при следующем запуске трека. SC Client использует потоки, доступные вашему аккаунту.
 
-## Features
-
-- Official SoundCloud site and player in a dedicated window.
-- Home, Feed, Library, search, profiles, messages and notifications as available on the site.
-- Native Back, Forward and Refresh commands.
-- Lightweight Rust/Tauri client using the system WebView2 runtime.
-
-This is an independent project, not affiliated with SoundCloud. Existing subscription and playback restrictions apply.
-
-[Developer documentation](DEVELOPMENT.md)
-
-Version 0.3.1 restores the clean single-window interface without duplicate sidebar navigation or confirmation dialogs. Signed in-app updates remain available.
+Проект независим от SoundCloud. [Сборка из исходников](DEVELOPMENT.md) · [Стабильный выпуск с установщиком](https://github.com/l0nca/sc-client-fork-for-windows/releases/latest)

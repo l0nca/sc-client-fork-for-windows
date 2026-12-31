@@ -1,0 +1,15 @@
+{
+  "identifier": "offline-preview",
+  "description": "Local SC Client catalog, account, transport and preferences.",
+  "webviews": [
+    "preview"
+  ],
+  "local": true,
+  "permissions": [
+    "allow-preview-catalog",
+    "allow-preview-transport",
+    "allow-preview-test-sound",
+    "allow-preview-preferences",
+    "allow-preview-source"
+  ]
+}

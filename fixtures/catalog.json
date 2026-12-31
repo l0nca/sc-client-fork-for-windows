@@ -1,0 +1,51 @@
+{
+  "tracks": [
+    {
+      "id": "fixture-track-01",
+      "title": "Paper Circuit",
+      "creator_id": "fixture-user-01",
+      "duration_ms": 120000
+    },
+    {
+      "id": "fixture-track-02",
+      "title": "Window Test",
+      "creator_id": "fixture-user-02",
+      "duration_ms": 90000
+    },
+    {
+      "id": "fixture-track-03",
+      "title": "Quiet Grid · Эхо",
+      "creator_id": "fixture-user-01",
+      "duration_ms": 150000
+    }
+  ],
+  "users": [
+    {
+      "id": "fixture-user-01",
+      "display_name": "Fixture Author A"
+    },
+    {
+      "id": "fixture-user-02",
+      "display_name": "Fixture Author B · Эхо"
+    }
+  ],
+  "albums": [
+    {
+      "id": "fixture-album-01",
+      "title": "Signal Study",
+      "creator_id": "fixture-user-01",
+      "track_ids": ["fixture-track-01", "fixture-track-03"]
+    }
+  ],
+  "playlists": [
+    {
+      "id": "fixture-playlist-01",
+      "title": "Fixture Assortment",
+      "owner_id": "fixture-user-02",
+      "track_ids": [
+        "fixture-track-02",
+        "fixture-track-01"
+      ]
+    }
+  ]
+}
